@@ -51,6 +51,7 @@ Generated output can be used in the `password` field of the `smb_shares` variabl
 ## Example Playbook
 
 ```yaml
+---
 - hosts: all
   vars:
     smb_shares:
@@ -68,6 +69,7 @@ Generated output can be used in the `password` field of the `smb_shares` variabl
 ## Example `group_vars`
 
 ```yaml
+---
 smb_shares:
   - name: "backup_nas"
     mount_point: "/mnt/backup"
