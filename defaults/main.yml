@@ -1,5 +1,16 @@
-smb_mount_mode: server_like
+---
 
+## Default variables
+
+#### smb_mount_mode [[[
+# **String**. Mount mode, a key of `smb_mode_opts` (`server_like` or `workstation`).
+# Default value:
+smb_mount_mode: server_like
+# ]]]
+
+#### smb_mode_opts [[[
+# **Dictionary**. Mount options added to `/etc/fstab` for each mount mode.
+# Default value:
 smb_mode_opts:
   server_like:
     - _netdev
@@ -10,5 +21,29 @@ smb_mode_opts:
   workstation:
     - _netdev
     - noauto
+# ]]]
 
+#### smb_shares [[[
+# **List**. SMB shares to configure. Each item can contain:
+
+# - `name` (required): unique name of the share and its credentials file.
+# - `mount_point` (required): local directory where the share is mounted.
+# - `share_path` (required): path to the share, e.g. `//server/share`.
+# - `username` (required): user name for SMB authentication.
+# - `password` (required): password, preferably encrypted with Ansible Vault.
+# - `domain`: Windows domain, `WORKGROUP` if not set.
+# - `uid`: owner of the mounted files, `0` if not set.
+# - `gid`: group of the mounted files, `0` if not set. A group name other than
+#   `root` is created if `group` is not set. A numeric group is not created.
+# - `group`: group name, takes precedence over `gid`. It is created unless it is `root`.
+# - `group_id`: GID of the created group, used when `gid` is not numeric.
+# - `allowed_users`: local users added to the group. Requires `group` or `gid`.
+#   Skipped in check mode.
+# - `mount_mode`: permissions of the mount point directory, `0755` if not set.
+# - `dir_mode`: permissions of directories on the share, `0755` if not set.
+# - `file_mode`: permissions of files on the share, `0644` if not set.
+# - `extra_opts`: list of additional mount options.
+
+# Default value:
 smb_shares: []
+# ]]]
