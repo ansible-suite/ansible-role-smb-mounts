@@ -35,9 +35,9 @@ Two mount modes are available, selected by `smb_mount_mode`:
 
 ## Requirements
 
-This role requires the `ansible.posix` collection for the mount module. It is listed in
-`meta/requirements.yml`. Installing the role does not install the collection, so
-install it separately or add it to your `requirements.yml`.
+This role requires the `ansible.posix` collection for the mount module. Installing the
+role does not install the collection, so install it separately or add it to your
+`requirements.yml`.
 
 ```bash
 ansible-galaxy collection install ansible.posix
